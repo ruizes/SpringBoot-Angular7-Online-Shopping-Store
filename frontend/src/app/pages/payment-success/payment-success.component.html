@@ -1,0 +1,60 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="card text-center">
+        <div class="card-body">
+          <h2 class="card-title mb-4">Payment Status</h2>
+          
+          <div *ngIf="paymentStatus === 'Processing'" class="mb-4">
+            <div class="spinner-border text-primary" role="status">
+              <span class="sr-only">Loading...</span>
+            </div>
+            <p class="mt-2">Processing your payment...</p>
+          </div>
+          
+          <div *ngIf="paymentStatus === 'Success'" class="mb-4">
+            <i class="fas fa-check-circle text-success fa-5x mb-3"></i>
+            <h3 class="text-success mb-3">Payment Successful!</h3>
+            <p class="mb-4">Your order has been placed successfully.</p>
+            
+            <div class="order-info mb-4" *ngIf="orderDetails">
+              <h4>Order Information</h4>
+              <p>Order Number: {{ orderDetails.orderId }}</p>
+              <p>Total Amount: ${{ orderDetails.orderAmount.toFixed(2) }}</p>
+              <p>Order Status: {{ orderDetails.orderStatus }}</p>
+            </div>
+            
+            <div class="button-group">
+              <button class="btn btn-primary mr-2" (click)="goToOrder()">
+                View Order Details
+              </button>
+              <button class="btn btn-secondary" (click)="continueShopping()">
+                Continue Shopping
+              </button>
+            </div>
+          </div>
+          
+          <div *ngIf="paymentStatus === 'Failed'" class="mb-4">
+            <i class="fas fa-exclamation-circle text-danger fa-5x mb-3"></i>
+            <h3 class="text-danger mb-3">Payment Failed</h3>
+            <p class="mb-4">Unfortunately, your payment could not be processed. Please try again.</p>
+            
+            <button class="btn btn-primary" (click)="continueShopping()">
+              Continue Shopping
+            </button>
+          </div>
+          
+          <div *ngIf="paymentStatus === 'Invalid'" class="mb-4">
+            <i class="fas fa-times-circle text-danger fa-5x mb-3"></i>
+            <h3 class="text-danger mb-3">Invalid Payment</h3>
+            <p class="mb-4">The payment link is invalid or has expired.</p>
+            
+            <button class="btn btn-primary" (click)="continueShopping()">
+              Continue Shopping
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,158 @@
+<div class="container mt-5">
+  <div class="row">
+    <div class="col-md-8">
+      <h2>Product Reviews</h2>
+      <hr>
+
+      <!-- Rating Summary -->
+      <div class="card mb-4">
+        <div class="card-body">
+          <div class="row">
+            <div class="col-md-4 text-center">
+              <h1 class="display-4">{{ ratingSummary.averageRating.toFixed(1) }}</h1>
+              <div class="stars">
+                <span *ngFor="let star of getStarRating(ratingSummary.averageRating)">
+                  <i class="fas fa-star text-warning"></i>
+                </span>
+                <span *ngFor="let star of getEmptyStarRating(ratingSummary.averageRating)">
+                  <i class="far fa-star text-warning"></i>
+                </span>
+              </div>
+              <p class="text-muted">{{ ratingSummary.totalReviews }} reviews</p>
+            </div>
+            <div class="col-md-8">
+              <div class="rating-bar-container">
+                <div class="rating-bar" *ngFor="let count of [5,4,3,2,1]">
+                  <div class="d-flex justify-content-between">
+                    <span>{{ count }} stars</span>
+                    <span>{{ ratingSummary.ratingCounts[count - 1] }}</span>
+                  </div>
+                  <div class="progress">
+                    <div class="progress-bar bg-warning" 
+                         style="width: {{ getRatingPercentage(count) }}%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Write a Review -->
+      <div class="card mb-4" *ngIf="isLoggedIn">
+        <div class="card-body">
+          <h3>Write a Review</h3>
+          <form (ngSubmit)="submitReview()">
+            <div class="form-group">
+              <label for="rating">Rating:</label>
+              <div class="rating-stars">
+                <i class="far fa-star" 
+                   *ngFor="let star of [1,2,3,4,5]"
+                   [ngClass]="{ 'fas fa-star text-warning': newReview.rating >= star }"
+                   (click)="newReview.rating = star"></i>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="comment">Comment:</label>
+              <textarea class="form-control" 
+                        id="comment" 
+                        rows="3"
+                        [(ngModel)]="newReview.comment"
+                        name="comment"
+                        required></textarea>
+            </div>
+            <div class="form-group">
+              <label for="images">Images:</label>
+              <input type="file" 
+                     class="form-control-file" 
+                     id="images"
+                     multiple
+                     (change)="onFileChange($event)">
+            </div>
+            <button type="submit" class="btn btn-primary">Submit Review</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Reviews List -->
+      <div class="review-list">
+        <div class="card mb-3" *ngFor="let review of reviews">
+          <div class="card-body">
+            <div class="row">
+              <div class="col-md-8">
+                <div class="review-header">
+                  <h5 class="card-title">{{ review.userName }}</h5>
+                  <div class="stars">
+                    <span *ngFor="let star of getStarRating(review.rating)">
+                      <i class="fas fa-star text-warning"></i>
+                    </span>
+                    <span class="text-muted small ml-2">{{ review.createdAt | date }}</span>
+                  </div>
+                </div>
+                <p class="card-text">{{ review.comment }}</p>
+                <div class="review-images" *ngIf="review.images && review.images.length > 0">
+                  <img *ngFor="let image of review.images" 
+                       [src]="image" 
+                       alt="Review image"
+                       class="review-image">
+                </div>
+                <div class="review-actions" *ngIf="isAdmin || (currentUser && currentUser.id === review.userId)">
+                  <button class="btn btn-sm btn-danger mr-2" 
+                          (click)="deleteReview(review.id)">
+                    Delete
+                  </button>
+                </div>
+              </div>
+            </div>
+            <!-- Replies -->
+            <div class="replies mt-3" *ngIf="review.replies && review.replies.length > 0">
+              <h6>Replies:</h6>
+              <div class="reply" *ngFor="let reply of review.replies">
+                <div class="card bg-light mb-2">
+                  <div class="card-body">
+                    <div class="reply-header">
+                      <strong>{{ reply.replierName }}</strong>
+                      <span class="text-muted small ml-2">{{ reply.createdAt | date }}</span>
+                      <span *ngIf="reply.isAdmin" class="badge badge-primary ml-2">Admin</span>
+                    </div>
+                    <p class="card-text">{{ reply.content }}</p>
+                    <div class="reply-actions" *ngIf="isAdmin">
+                      <button class="btn btn-sm btn-danger" 
+                              (click)="deleteReply(review.id, reply.id)">
+                        Delete
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Add Reply -->
+            <div class="add-reply mt-3" *ngIf="isAdmin">
+              <form (ngSubmit)="addReply(review.id)">
+                <div class="input-group">
+                  <input type="text" 
+                         class="form-control" 
+                         placeholder="Add a reply..."
+                         [(ngModel)]="newReplyContent[review.id]"
+                         name="replyContent">
+                  <div class="input-group-append">
+                    <button class="btn btn-outline-secondary" type="submit">Reply</button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pagination -->
+      <div class="pagination-container" *ngIf="totalPages > 1">
+        <ngb-pagination [collectionSize]="totalReviews" 
+                       [pageSize]="10"
+                       [(page)]="currentPage"
+                       (pageChange)="onPageChange(currentPage)">
+        </ngb-pagination>
+      </div>
+    </div>
+  </div>
+</div>
