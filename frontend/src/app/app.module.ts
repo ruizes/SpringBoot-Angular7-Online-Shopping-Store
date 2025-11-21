@@ -20,6 +20,8 @@ import {OrderDetailComponent} from './pages/order-detail/order-detail.component'
 import {ProductListComponent} from './pages/product-list/product.list.component';
 import {UserDetailComponent} from './pages/user-edit/user-detail.component';
 import {ProductEditComponent} from './pages/product-edit/product-edit.component';
+import {ProductReviewComponent} from './pages/product-review/product-review.component';
+import {PaymentSuccessComponent} from './pages/payment-success/payment-success.component';
 
 @NgModule({
     declarations: [
@@ -36,6 +38,8 @@ import {ProductEditComponent} from './pages/product-edit/product-edit.component'
         ProductListComponent,
         UserDetailComponent,
         ProductEditComponent,
+        ProductReviewComponent,
+        PaymentSuccessComponent,
 
     ],
     imports: [

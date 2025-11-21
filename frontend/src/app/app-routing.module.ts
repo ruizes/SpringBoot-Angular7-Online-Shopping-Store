@@ -16,6 +16,7 @@ import {Role} from "./enum/Role";
 const routes: Routes = [
     {path: '', redirectTo: '/product', pathMatch: 'full'},
     {path: 'product/:id', component: DetailComponent},
+    {path: 'product/:id/reviews', component: ProductReviewComponent},
     {path: 'category/:id', component: CardComponent},
     {path: 'product', component: CardComponent},
     {path: 'category', component: CardComponent},
@@ -23,7 +24,7 @@ const routes: Routes = [
     {path: 'logout', component: LoginComponent},
     {path: 'register', component: SignupComponent},
     {path: 'cart', component: CartComponent},
-    {path: 'success', component: SignupComponent},
+    {path: 'success', component: PaymentSuccessComponent},
     {path: 'order/:id', component: OrderDetailComponent, canActivate: [AuthGuard]},
     {path: 'order', component: OrderComponent, canActivate: [AuthGuard]},
     {path: 'seller', redirectTo: 'seller/product', pathMatch: 'full'},

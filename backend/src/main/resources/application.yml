@@ -41,3 +41,12 @@ server:
 
 jwtSecret: me.zhulin
 jwtExpiration: 86400
+
+# PayPal Configuration
+paypal:
+  client:
+    id: your-paypal-client-id
+    secret: your-paypal-client-secret
+  mode: sandbox
+  successUrl: http://localhost:4200/payment/success
+  cancelUrl: http://localhost:4200/payment/cancel
