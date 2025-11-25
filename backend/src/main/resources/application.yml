@@ -41,3 +41,9 @@ server:
 
 jwtSecret: me.zhulin
 jwtExpiration: 86400
+
+# PayPal configuration
+paypal:
+  client-id: your-paypal-client-id
+  client-secret: your-paypal-client-secret
+  mode: sandbox
